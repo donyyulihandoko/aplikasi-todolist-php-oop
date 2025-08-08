@@ -1,13 +1,17 @@
 <?php
-require_once __DIR__ . "/Model/TodoList.php";
-require_once __DIR__ .  "/BussinesLogic/ShowTodoList.php";
-require_once __DIR__ . "/BussinesLogic/AddTodoList.php";
-require_once __DIR__ . "/BussinesLogic/RemoveTodoList.php";
-require_once __DIR__ . "/View/ViewShowTodolist.php";
-require_once __DIR__ . "/View/ViewAddTodoList.php";
-require_once __DIR__ . "/View/ViewRemoveTodoList.php";
 
+use Repository\TodolistRepositoryImpl;
+use Service\TodolistServiceImpl;
+use View\TodolistView;
 
+require_once __DIR__ . "/Entity/TodoList.php";
+require_once __DIR__ . "/Helper/InputHelper.php";
+require_once __DIR__ . "/Repository/TodolistRepository.php";
+require_once __DIR__ . "/Service/TodoListService.php";
+require_once __DIR__ . "/View/TodolistView.php";
 
-echo "Aplikasi TodoList" . PHP_EOL;
-viewShowTodolist();
+$todolistRepository = new TodolistRepositoryImpl();
+$todolistService = new TodolistServiceImpl($todolistRepository);
+$todolistView = new TodolistView($todolistService);
+
+$todolistView->showTodolist();
